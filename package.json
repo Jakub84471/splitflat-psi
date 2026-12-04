@@ -1,0 +1,12 @@
+{
+  "name": "splitflat-mvp",
+  "version": "0.1.0",
+  "description": "Prototyp MVP aplikacji SplitFlat po rundzie inwestorskiej",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
