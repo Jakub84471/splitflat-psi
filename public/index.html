@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>SplitFlat MVP</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    input, select, button { padding: 8px; margin-right: 6px; }
+    .plus { color: #15803d; font-weight: 600; }
+    .minus { color: #b91c1c; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1 id="flatName">SplitFlat MVP</h1>
+  <p>Kod zaproszenia do mieszkania: <strong id="inviteCode">---</strong></p>
+
+  <div class="card">
+    <h3>Salda lokatorów (podział równy)</h3>
+    <ul id="balancesList"></ul>
+  </div>
+
+  <div class="card">
+    <h3>Dodaj wydatek</h3>
+    <input id="title" placeholder="Np. Zakupy Biedronka">
+    <input id="amount" type="number" step="0.01" placeholder="Kwota (zł)">
+    <select id="paidBy"></select>
+    <button onclick="addExpense()">Zapisz</button>
+  </div>
+
+  <div class="card">
+    <h3>Historia wydatków</h3>
+    <ul id="expensesList"></ul>
+  </div>
+
+  <script>
+    async function load() {
+      const res = await fetch('/api/state');
+      const data = await res.json();
+      document.getElementById('flatName').textContent = data.flat.name;
+      document.getElementById('inviteCode').textContent = data.flat.inviteCode;
+
+      document.getElementById('paidBy').innerHTML = data.users
+        .map(u => <option value="${u}">${u}</option>).join('');
+
+      document.getElementById('balancesList').innerHTML = Object.entries(data.balances)
+        .map(([user, val]) => {
+          const cls = val >= 0 ? 'plus' : 'minus';
+          return <li>${user}: <span class="${cls}">${val.toFixed(2)} zł</span></li>;
+        }).join('');
+
+      document.getElementById('expensesList').innerHTML = data.expenses
+        .map(e => <li><strong>${e.title}</strong> – ${e.amount.toFixed(2)} zł (płacił: ${e.paidBy}, ${e.createdAt})</li>)
+        .join('');
+    }
+
+    async function addExpense() {
+      const title = document.getElementById('title').value;
+      const amount = document.getElementById('amount').value;
+      const paidBy = document.getElementById('paidBy').value;
+      await fetch('/api/expenses', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, amount, paidBy })
+      });
+      document.getElementById('title').value = '';
+      document.getElementById('amount').value = '';
+      load();
+    }
+    load();
+  </script>
+</body>
+</html>
