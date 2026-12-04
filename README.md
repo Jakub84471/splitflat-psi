@@ -2,7 +2,7 @@
 
 
 
-**Autorzy:** Jakub Kalinowski 84471) (Mateusz Gorczyński 84465*
+**Autorzy:** Jakub Kalinowski 84471, Mateusz Gorczyński 84465
 
 ---
 
