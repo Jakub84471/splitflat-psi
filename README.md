@@ -22,7 +22,7 @@
 | Etap | Zadanie | Artefakty w repozytorium | Status |
 |---|---|---|---|
 | **Zadanie 1** | Wymagania i backlog po rundzie inwestorskiej | [Dokumentacja wymagań](docs/zadanie-1-wymagania.md) • Tablica w zakładce **Projects** | Zrobione |
-| **Zadanie 2** | Modelowanie i architektura (UML, ERD, C4, ADR) | `docs/architektura.md` • `docs/adr/` | Do zrobienia |
+| **Zadanie 2** | Modelowanie i architektura (UML, ERD, C4, ADR) | [Dokumentacja architektury](docs/architektura.md) • [Decyzje ADR](docs/adr/) | Zrobione |
 | **Zadanie 3** | Audyt krzyżowy kodu i poprawki | `docs/audyt-kodu.md` | Do zrobienia |
 | **Zadanie 4** | Strategia testów, testy automatyczne i CI | `docs/strategia-testow.md` • `.github/workflows/` | Do zrobienia |
 | **Zadanie 5** | Testy użyteczności (UX / dostępność) | `docs/raport-ux.md` | Do zrobienia |
