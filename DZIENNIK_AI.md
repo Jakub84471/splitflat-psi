@@ -18,3 +18,9 @@ Zgodnie z zasadami projektu dokumentujemy użycie narzędzi AI na każdym etapie
   2. **Poprawiono typ danych dla kwot w diagramie ERD (z `FLOAT`/`DECIMAL` na `INTEGER` w groszach):** Wstępna propozycja modelu wykorzystywała typ zmiennoprzecinkowy dla pola `amount`. Zmieniliśmy to na liczby całkowite w groszach (`amount_grosze`, `share_grosze`), aby całkowicie wyeliminować błędy zaokrągleń znane z obecnego MVP (`exp.amount / data.users.length`) i zagwarantować ścisłą zgodność sumy udziałów z kwotą główną (`US-05`).
   3. **Dodano tabelę `EXPENSE_AUDIT_LOGS` i rozdzielono analizę skalowania 100× na MVP vs wersję docelową:** Pierwotny szkic ERD zawierał wyłącznie kolumnę `updated_at`, bez historii zmian kwot, a analiza skalowania dotyczyła tylko bazy danych. Rozszerzyliśmy schemat o tabelę audytu (zgodnie z notatką z wywiadu z klientem o zapobieganiu cichym manipulacjom) oraz dodaliśmy w analizie 100× konkretne awarie obecnego prototypu (`fs.writeFileSync` / race condition w `mvp-data.json`) i limity API AI w wersji docelowej.
 
+## Zadanie grupowe (praca w pokojach): Wariant A – Awaria na produkcji
+
+* **Do czego użyto AI:** Klasyfikacja ryzyk SplitFlat w modelu STRIDE, zredagowanie runbooka SEV-1, szablonu komunikatu, weryfikacja art. 33/34 RODO (72 h) oraz przygotowanie krótkiej prezentacji (szczegóły w [dzienniku decyzji](docs/zadanie-grupowe/dziennik-decyzji.md)).
+* **Co odrzucono lub poprawiono:** Odrzuciliśmy ogólnikowe ryzyka niepasujące do SplitFlat (np. PCI-DSS, Kubernetes) i zastąpiliśmy je lukami naszego kodu (`innerHTML`, brak `flat_id`, `invite_code`), uprościliśmy runbook z 5 ról do 2-osobowego zespołu oraz doprecyzowaliśmy bieg 72 h RODO w weekend.
+
+
