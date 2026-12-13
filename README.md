@@ -23,6 +23,7 @@
 |---|---|---|---|
 | **Zadanie 1** | Wymagania i backlog po rundzie inwestorskiej | [Dokumentacja wymagań](docs/zadanie-1-wymagania.md) • Tablica w zakładce **Projects** | Zrobione |
 | **Zadanie 2** | Modelowanie i architektura (UML, ERD, C4, ADR) | [Dokumentacja architektury](docs/architektura.md) • [Decyzje ADR](docs/adr/) | Zrobione |
+| **Zadanie grupowe** | Praca w pokojach – Wariant A: Awaria na produkcji | [Raport i runbook](docs/zadanie-grupowe/wariant-a-awaria-na-produkcji.md) • [Dziennik decyzji](docs/zadanie-grupowe/dziennik-decyzji.md) • [Slajdy (MD)](docs/zadanie-grupowe/prezentacja.md) • [Prezentacja (PPTX)](docs/zadanie-grupowe/prezentacja-wariant-a.pptx) | Wersja robocza (PR) |
 | **Zadanie 3** | Audyt krzyżowy kodu i poprawki | `docs/audyt-kodu.md` | Do zrobienia |
 | **Zadanie 4** | Strategia testów, testy automatyczne i CI | `docs/strategia-testow.md` • `.github/workflows/` | Do zrobienia |
 | **Zadanie 5** | Testy użyteczności (UX / dostępność) | `docs/raport-ux.md` | Do zrobienia |
