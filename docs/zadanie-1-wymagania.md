@@ -1,6 +1,6 @@
 # Zadanie 1: Wymagania i backlog po rundzie inwestorskiej
 **Projekt:** SplitFlat – aplikacja webowa do rozliczania kosztów w mieszkaniach współdzielonych  
-**Autor:** Jakub Kalinowski 84471 Mateusz Gorczyński 84465
+**Autorzy:** Jakub Kalinowski 84471, Mateusz Gorczyński 84465
 
 ---
 
@@ -48,6 +48,8 @@
 | **US-10** | **Jako** współlokator **chcę** wyeksportować miesięczne zestawienie wydatków do pliku CSV, **aby** móc je zarchiwizować lub przesłać właścicielowi mieszkania. | **Given** widok historii wydatków za wybrany miesiąc<br>**When** użytkownik kliknie „Eksportuj CSV”<br>**Then** przeglądarka pobiera plik `.csv` zawierający datę, tytuł, kategorię, kwotę, osobę płacącą i podział. | **Could Have** | Do zrobienia |
 | **US-11** | **Jako** lokator opłacający stałe rachunki **chcę**, aby system oznaczał w interfejsie nierozliczone wydatki starsze niż 14 dni, **aby** delikatnie przypomnieć współlokatorom o uregulowaniu zaległości. | **Given** nierozliczony wydatek dodany 15 dni temu<br>**When** użytkownik otworzy listę wydatków<br>**Then** przy pozycji wyświetla się wizualna plakietka „Oczekuje ponad 14 dni”. | **Could Have** | Do zrobienia |
 | **US-12** | **Jako** użytkownik **chcę** inicjować bezpośredni przelew bankowy z poziomu aplikacji przez API banku, **aby** nie otwierać aplikacji bankowej. | *Poza zakresem obecnej wersji produktu (decyzja po rundzie inwestorskiej).* | **Won't Have** | Poza zakresem |
+
+> **Uwaga dotycząca stanu prototypu MVP (`server.js`):** W szybkim prototypie demonstracyjnym z rundy inwestorskiej `US-01` (konta użytkowników) oraz `US-02` (mieszkanie i kod zaproszenia `FLT402`) są zamockowane za pomocą domyślnych danych w pliku `mvp-data.json`, a `US-04` wyświetla bilans ogólny per lokator. Pełna realizacja z relacyjną bazą danych PostgreSQL, uwierzytelnianiem (`bcrypt`) i wieloma mieszkaniami została zaprojektowana w [Zadaniu 2 (Architektura)](architektura.md).
 
 ---
 

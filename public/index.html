@@ -41,16 +41,16 @@
       document.getElementById('inviteCode').textContent = data.flat.inviteCode;
 
       document.getElementById('paidBy').innerHTML = data.users
-        .map(u => <option value="${u}">${u}</option>).join('');
+        .map(u => `<option value="${u}">${u}</option>`).join('');
 
       document.getElementById('balancesList').innerHTML = Object.entries(data.balances)
         .map(([user, val]) => {
           const cls = val >= 0 ? 'plus' : 'minus';
-          return <li>${user}: <span class="${cls}">${val.toFixed(2)} zł</span></li>;
+          return `<li>${user}: <span class="${cls}">${val.toFixed(2)} zł</span></li>`;
         }).join('');
 
       document.getElementById('expensesList').innerHTML = data.expenses
-        .map(e => <li><strong>${e.title}</strong> – ${e.amount.toFixed(2)} zł (płacił: ${e.paidBy}, ${e.createdAt})</li>)
+        .map(e => `<li><strong>${e.title}</strong> – ${e.amount.toFixed(2)} zł (płacił: ${e.paidBy}, ${e.createdAt})</li>`)
         .join('');
     }
 

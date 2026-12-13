@@ -33,5 +33,21 @@
 ## Planowany stos technologiczny (MVP -> Produkt docelowy)
 * **Backend:** Node.js + Express
 * **Frontend:** HTML, CSS, JavaScript
-* **Baza danych:** PostgreSQL / SQLite
+* **Baza danych:** PostgreSQL (w obecnym prototypie MVP: lokalny plik `mvp-data.json`)
 * **CI/CD:** GitHub Actions
+
+---
+
+## Uruchomienie lokalne (prototyp MVP)
+
+Wymagania: **Node.js** (zalecane v18+) oraz **npm**.
+
+```bash
+# 1. Instalacja zależności
+npm install
+
+# 2. Uruchomienie serwera aplikacji
+npm start
+```
+
+Aplikacja uruchomi się pod adresem `http://localhost:3000`. Przy pierwszym starcie automatycznie utworzy lokalny plik `mvp-data.json` (wykluczony z repozytorium w `.gitignore`) z przykładowym mieszkaniem i wydatkiem startowym.
